@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 public struct WaterCell
 {
     public uint Data;
-
+    
     // Сдвиги (плотная упаковка с 0 бита)
     private const int AmountShift = 0;
     private const int LiveShift = 8;
@@ -20,6 +20,7 @@ public struct WaterCell
     private const uint PurenessMask = 0b1111;          // 4 бита (0-15)
     private const uint TemperatureMask = 0b1111_1111;  // 8 бит (0-255)
     private const uint FlagsMask = 0b1111;             // 4 бита (0-15)
+    
 
     public uint Amount
     {

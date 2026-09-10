@@ -1,0 +1,116 @@
+using Game.Models;
+using static Game.ChunkLogic.Common;
+using static Game.ChunkLogic.Bounds;
+
+namespace Game.Physics;
+
+public class WaterPhysics
+{
+    private const int VolumePerAmount = 1;
+    private const int ThroghputPerCell = 24;
+    private Queue<(int x, int y)> _waterTickQueue = new Queue<(int x, int y)>();
+
+    public uint WaterHeight(ref Chunk chunk, int x, int y)
+    {
+        ref var wCell = ref GetWaterCell(ref chunk, x, y);
+        ref var tCell = ref GetCell(ref chunk, x, y);
+        return wCell.Amount * VolumePerAmount + tCell.Elevation;
+    }
+
+    public void MoveWater(ref Chunk chunk, int x1, int y1, int x2, int y2, uint amount)
+    {
+        ref WaterCell wCell1 = ref GetWaterCell(ref chunk, x1, y1);
+        ref WaterCell wCell2 = ref GetWaterCell(ref chunk, x2, y2);
+
+        wCell2.Amount += amount;
+        wCell1.Amount -= amount;
+        
+        
+        
+        // TODO Add some direction and velocity physics + soil destruction blyA
+    }
+
+    void SpreadWaterCell(ref Chunk chunk, int x, int y)
+    {
+        ref WaterCell wCell = ref GetWaterCell(ref chunk, x, y);
+        
+        if (wCell.Amount == 0) return;
+
+        var thisHeight = WaterHeight(ref chunk, x, y);
+        
+        bool lAvailable = Left(x, y);
+        bool rAvailable = Right(x, y);
+        bool bAvailable = Bottom(x, y);
+        bool tAvailable = Top(x, y);
+
+        uint dLeft = 0, dRight = 0, dBottom = 0, dTop = 0;
+
+        if (lAvailable)
+        {
+            uint diff = thisHeight - WaterHeight(ref chunk, x + l.x, y + l.y);
+            if (diff < 512) dLeft = diff;
+        }
+        if (rAvailable)
+        {
+            uint diff = thisHeight - WaterHeight(ref chunk, x + r.x, y + r.y);
+            if (diff < 512) dRight = diff;
+        }
+        if (tAvailable)
+        {
+            uint diff = thisHeight - WaterHeight(ref chunk, x + t.x, y + t.y);
+            if (diff < 512) dTop = diff;
+        }
+        if (bAvailable)
+        {
+            uint diff = thisHeight - WaterHeight(ref chunk, x + b.x, y + b.y);
+            if (diff < 512) dBottom = diff;
+        }
+
+        uint deficite = dLeft + dRight + dTop + dBottom;
+
+        if (deficite == 0) return;
+
+        uint availableWater = Math.Min(wCell.Amount, (uint)ThroghputPerCell);
+
+        if (dLeft > 0)
+        {
+            uint waterToMove = (dLeft * availableWater) / deficite;
+            waterToMove = Math.Min(waterToMove, dLeft / 2); 
+            
+            if (waterToMove > 0)
+                MoveWater(ref chunk, x, y, x + l.x, y + l.y, waterToMove);
+        }
+        if (dRight > 0)
+        {
+            uint waterToMove = (dRight * availableWater) / deficite;
+            waterToMove = Math.Min(waterToMove, dRight / 2);
+            
+            if (waterToMove > 0)
+                MoveWater(ref chunk, x, y, x + r.x, y + r.y, waterToMove);
+        }
+        if (dTop > 0)
+        {
+            uint waterToMove = (dTop * availableWater) / deficite;
+            waterToMove = Math.Min(waterToMove, dTop / 2);
+            
+            if (waterToMove > 0)
+                MoveWater(ref chunk, x, y, x + t.x, y + t.y, waterToMove);
+        }
+        if (dBottom > 0)
+        {
+            uint waterToMove = (dBottom * availableWater) / deficite;
+            waterToMove = Math.Min(waterToMove, dBottom / 2);
+            
+            if (waterToMove > 0)
+                MoveWater(ref chunk, x, y, x + b.x, y + b.y, waterToMove);
+        }
+    }
+    
+    public void WaterChunkTickFrom(ref Chunk chunk, int x, int y)
+    {
+        while (true)
+        {
+            
+        }
+    }
+}
