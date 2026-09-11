@@ -7,7 +7,7 @@ namespace Game.Physics;
 public class WaterPhysics
 {
     private const int VolumePerAmount = 1;
-    private const int ThroghputPerCell = 24;
+    private const int ThroughputPerCell = 24;
     private Queue<(int x, int y)> _waterTickQueue = new Queue<(int x, int y)>();
 
     public uint WaterHeight(ref Chunk chunk, int x, int y)
@@ -24,10 +24,9 @@ public class WaterPhysics
 
         wCell2.Amount += amount;
         wCell1.Amount -= amount;
-        
-        
-        
-        // TODO Add some direction and velocity physics + soil destruction blyA
+
+        if (amount < 3) _waterTickQueue.Enqueue((x1, y1));
+        if (amount < 3) _waterTickQueue.Enqueue((x2, y2));
     }
 
     void SpreadWaterCell(ref Chunk chunk, int x, int y)
@@ -43,7 +42,7 @@ public class WaterPhysics
         bool bAvailable = Bottom(x, y);
         bool tAvailable = Top(x, y);
 
-        uint dLeft = 0, dRight = 0, dBottom = 0, dTop = 0;
+        uint dLeft = 0, dRight = 0, dBottom = 0, dTop = 0;      //deficit
 
         if (lAvailable)
         {
@@ -66,15 +65,15 @@ public class WaterPhysics
             if (diff < 512) dBottom = diff;
         }
 
-        uint deficite = dLeft + dRight + dTop + dBottom;
+        uint deficit = dLeft + dRight + dTop + dBottom;
 
-        if (deficite == 0) return;
+        if (deficit == 0) return;
 
-        uint availableWater = Math.Min(wCell.Amount, (uint)ThroghputPerCell);
+        uint availableWater = Math.Min(wCell.Amount, ThroughputPerCell);
 
         if (dLeft > 0)
         {
-            uint waterToMove = (dLeft * availableWater) / deficite;
+            uint waterToMove = (dLeft * availableWater) / deficit;
             waterToMove = Math.Min(waterToMove, dLeft / 2); 
             
             if (waterToMove > 0)
@@ -82,7 +81,7 @@ public class WaterPhysics
         }
         if (dRight > 0)
         {
-            uint waterToMove = (dRight * availableWater) / deficite;
+            uint waterToMove = (dRight * availableWater) / deficit;
             waterToMove = Math.Min(waterToMove, dRight / 2);
             
             if (waterToMove > 0)
@@ -90,7 +89,7 @@ public class WaterPhysics
         }
         if (dTop > 0)
         {
-            uint waterToMove = (dTop * availableWater) / deficite;
+            uint waterToMove = (dTop * availableWater) / deficit;
             waterToMove = Math.Min(waterToMove, dTop / 2);
             
             if (waterToMove > 0)
@@ -98,7 +97,7 @@ public class WaterPhysics
         }
         if (dBottom > 0)
         {
-            uint waterToMove = (dBottom * availableWater) / deficite;
+            uint waterToMove = (dBottom * availableWater) / deficit;
             waterToMove = Math.Min(waterToMove, dBottom / 2);
             
             if (waterToMove > 0)
@@ -106,11 +105,12 @@ public class WaterPhysics
         }
     }
     
-    public void WaterChunkTickFrom(ref Chunk chunk, int x, int y)
+    public void WaterCellTickFrom(ref Chunk chunk, int x, int y)
     {
-        while (true)
+        while (_waterTickQueue.Count > 0)
         {
-            
+            var wCell = _waterTickQueue.Dequeue();
+            //WaterCellTickFrom(ref chunk, );
         }
     }
 }

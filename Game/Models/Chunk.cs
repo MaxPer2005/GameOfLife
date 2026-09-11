@@ -6,22 +6,21 @@ public class Chunk
     public readonly int ChunkY;
 
     public const int Width = 64;
-    public const int Area = Width * Width; // 4096
+    public const int Area = Width * Width; 
     
-    public readonly Cell[] Terrain;
+    public readonly TerrainCell[] Terrain;
     public readonly WaterCell[] Water;
     public readonly AtmosphereCell[] Atmosphere;
 
-    // Состояние симуляции
-    public bool IsActive; // Находится ли рядом с игроком
-    public int InactiveTickAccumulator; // Накопитель тиков для режима "засыпания"
+    public bool IsActive;
+    public int InactiveTickAccumulator; 
 
     public Chunk(int x, int y)
     {
         ChunkX = x;
         ChunkY = y;
         
-        Terrain = new Cell[Area];
+        Terrain = new TerrainCell[Area];
         Water = new WaterCell[Area]; 
         Atmosphere = new AtmosphereCell[Area];
         
