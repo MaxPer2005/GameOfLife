@@ -1,6 +1,8 @@
+using Game.ChunkLogic;
 using Game.Models;
 using static Game.ChunkLogic.Common;
 using static Game.ChunkLogic.Bounds;
+using static Game.ChunkLogic.Chunk;
 
 namespace Game.Physics;
 
@@ -8,16 +10,16 @@ public class WaterPhysics
 {
     private const int VolumePerAmount = 1;
     private const int ThroughputPerCell = 24;
-    private Queue<(int x, int y)> _waterTickQueue = new Queue<(int x, int y)>();
-
-    public uint WaterHeight(ref Chunk chunk, int x, int y)
+    private readonly Queue<(int x, int y)> _waterTickQueue = new();
+    
+    private static uint WaterHeight(ref Chunk chunk, int x, int y)
     {
         ref var wCell = ref GetWaterCell(ref chunk, x, y);
         ref var tCell = ref GetCell(ref chunk, x, y);
         return wCell.Amount * VolumePerAmount + tCell.Elevation;
     }
 
-    public void MoveWater(ref Chunk chunk, int x1, int y1, int x2, int y2, uint amount)
+    private void MoveWater(ref Chunk chunk, int x1, int y1, int x2, int y2, uint amount)
     {
         ref WaterCell wCell1 = ref GetWaterCell(ref chunk, x1, y1);
         ref WaterCell wCell2 = ref GetWaterCell(ref chunk, x2, y2);
@@ -25,11 +27,11 @@ public class WaterPhysics
         wCell2.Amount += amount;
         wCell1.Amount -= amount;
 
-        if (amount < 3) _waterTickQueue.Enqueue((x1, y1));
-        if (amount < 3) _waterTickQueue.Enqueue((x2, y2));
+        if (amount > 3) _waterTickQueue.Enqueue((x1, y1));
+        if (amount > 3) _waterTickQueue.Enqueue((x2, y2));
     }
 
-    void SpreadWaterCell(ref Chunk chunk, int x, int y)
+    private void SpreadWaterCell(ref Chunk chunk, int x, int y)
     {
         ref WaterCell wCell = ref GetWaterCell(ref chunk, x, y);
         
@@ -44,6 +46,7 @@ public class WaterPhysics
 
         uint dLeft = 0, dRight = 0, dBottom = 0, dTop = 0;      //deficit
 
+        // тут надо добавить обработку границ, чтобы перетекало в соседние чанки
         if (lAvailable)
         {
             uint diff = thisHeight - WaterHeight(ref chunk, x + l.x, y + l.y);
@@ -105,12 +108,14 @@ public class WaterPhysics
         }
     }
     
-    public void WaterCellTickFrom(ref Chunk chunk, int x, int y)
+    public void TickWaterInChunk(ref Chunk chunk)
     {
-        while (_waterTickQueue.Count > 0)
+        int k = 100;
+        while (_waterTickQueue.Count > 0 && k > 0)
         {
             var wCell = _waterTickQueue.Dequeue();
-            //WaterCellTickFrom(ref chunk, );
+            SpreadWaterCell(ref chunk, wCell.x, wCell.y);
+            k -= 1;
         }
     }
 }

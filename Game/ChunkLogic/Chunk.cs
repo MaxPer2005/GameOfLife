@@ -1,4 +1,8 @@
-namespace Game.Models;
+using Game.Models;
+
+namespace Game.ChunkLogic;
+
+
 
 public class Chunk
 {

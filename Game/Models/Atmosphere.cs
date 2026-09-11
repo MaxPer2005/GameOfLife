@@ -29,7 +29,7 @@ public struct AtmosphereCell
         set => Data = (Data & ~(AmountMask << AmountShift)) | ((value & AmountMask) << AmountShift);
     }
 
-    public uint Live
+    public uint Velocity
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => (Data >> VelocityShift) & VelocityMask;
