@@ -2,11 +2,11 @@ using Game.ChunkLogic;
 
 namespace Game.WorldGeneration;
 
-public class Terrain
-{
-    public readonly record struct TerrainOptions(int Seed, float NoiseScale, int WaterLevel);
+public readonly record struct TerrainOptions(int Seed, float NoiseScale, int WaterLevel);
 
-    void GenerateGrid(ref Chunk chunk, in TerrainOptions options)
+public static class Terrain
+{
+    public static void GenerateGrid(ref Chunk chunk, in TerrainOptions options)
     {
         // ДЕНИС!!!!!
     }

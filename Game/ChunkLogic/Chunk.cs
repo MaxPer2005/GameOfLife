@@ -30,10 +30,6 @@ public struct Chunk
     public const int Width = 64;
     public const int Area = Width * Width; 
     
-    // 2. Заменяем ссылки на массивы физическими буферами.
-    // ВАЖНО: Мы убрали ключевое слово readonly. 
-    // Если оставить readonly для value-type буфера, компилятор запретит 
-    // изменять значения внутри него (например, писать chunk.Water[i].Amount = 10).
     public TerrainBuffer Terrain;
     public WaterBuffer Water; 
     public AtmosphereBuffer Atmosphere;
@@ -45,8 +41,5 @@ public struct Chunk
         X = x;
         Y = y;
         InactiveTickAccumulator = 0;
-        
-        // Память под Terrain, Water и Atmosphere уже существует внутри чанка.
-        // new вызывать не нужно.
     }
 }
