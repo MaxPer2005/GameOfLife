@@ -1,3 +1,4 @@
+using Game.Cells;
 using Game.ChunkLogic;
 using Game.Models;
 using static Game.ChunkLogic.Common;
@@ -6,11 +7,8 @@ using static Game.ChunkLogic.Chunk;
 
 namespace Game.Physics;
 
-public struct WaterPhysics(int x, int y)
+public static class WaterPhysics
 {
-    public readonly int X = x;
-    public readonly int Y = y;
-
     private const int VolumePerAmount = 1;
     private const int ThroughputPerCell = 24;
     
@@ -21,7 +19,7 @@ public struct WaterPhysics(int x, int y)
         return wCell.Amount * VolumePerAmount + tCell.Elevation;
     }
 
-    private void MoveWater(ref Chunk chunk, int x1, int y1, int x2, int y2, uint amount)
+    private static void MoveWater(ref Chunk chunk, int x1, int y1, int x2, int y2, uint amount)
     {
         ref WaterCell wCell1 = ref GetWaterCell(ref chunk, x1, y1);
         ref WaterCell wCell2 = ref GetWaterCell(ref chunk, x2, y2);
@@ -41,7 +39,7 @@ public struct WaterPhysics(int x, int y)
         }
     }
 
-    private void SpreadWaterCell(ref Chunk chunk, int x, int y)
+    private static void SpreadWaterCell(ref Chunk chunk, int x, int y)
     {
         ref WaterCell wCell = ref GetWaterCell(ref chunk, x, y);
         
@@ -122,16 +120,25 @@ public struct WaterPhysics(int x, int y)
         }
     }
     
-    public void TickWaterInChunk(ref Chunk chunk)
+    public static void TickWaterInChunk(ref Chunk chunk)
     {
-        for (int x = 0; x < Width; x++)
+        // черные
+        for (int y = 0; y < Width; y++)
         {
-            for (int y = 0; y < Width; y++)
+            for (int x = 0; x < Width; x++)
             {
-                if (GetWaterCell(ref chunk, y, x).DirtyFlag == 1)
-                {
-                    SpreadWaterCell(ref chunk, y, x);
-                }
+                if (((x + y) & 1) == 0 && GetWaterCell(ref chunk, x, y).DirtyFlag == 1)
+                    SpreadWaterCell(ref chunk, x, y);
+            }
+        }
+        
+        // белые
+        for (int y = 0; y < Width; y++)
+        {
+            for (int x = 0; x < Width; x++)
+            {
+                if (((x + y) & 1) == 1 && GetWaterCell(ref chunk, x, y).DirtyFlag == 1)
+                    SpreadWaterCell(ref chunk, x, y);
             }
         }
     }

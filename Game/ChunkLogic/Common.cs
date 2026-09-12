@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using Game.Cells;
 using Game.Models;
 
 namespace Game.ChunkLogic;

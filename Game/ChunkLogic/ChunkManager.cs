@@ -6,7 +6,6 @@ public class ChunkManager           // Управляет чанками, чер
 {
     private const int WorldWidth = 16;
     Chunk[] _chunks = new Chunk[WorldWidth * WorldWidth];
-    WaterPhysics[] _waterPhysics = new WaterPhysics[WorldWidth * WorldWidth];
 
     public ChunkManager()
     {
@@ -15,7 +14,6 @@ public class ChunkManager           // Управляет чанками, чер
             for (int y = 0; y < WorldWidth; y++)
             {
                 _chunks[y * WorldWidth + x] = new Chunk(x, y);
-                _waterPhysics[y * WorldWidth + x] = new WaterPhysics(x, y);
             }
         }
     }
