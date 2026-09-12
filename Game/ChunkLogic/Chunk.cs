@@ -4,10 +4,10 @@ namespace Game.ChunkLogic;
 
 
 
-public class Chunk
+public struct Chunk
 {
-    public readonly int ChunkX;
-    public readonly int ChunkY;
+    public readonly int X;
+    public readonly int Y;
 
     public const int Width = 64;
     public const int Area = Width * Width; 
@@ -16,13 +16,12 @@ public class Chunk
     public readonly WaterCell[] Water;
     public readonly AtmosphereCell[] Atmosphere;
 
-    public bool IsActive;
     public int InactiveTickAccumulator; 
 
     public Chunk(int x, int y)
     {
-        ChunkX = x;
-        ChunkY = y;
+        X = x;
+        Y = y;
         
         Terrain = new TerrainCell[Area];
         Water = new WaterCell[Area]; 
