@@ -15,7 +15,7 @@ public static class WaterPhysics
     private static uint WaterHeight(ref Chunk chunk, int x, int y)
     {
         ref var wCell = ref GetWaterCell(ref chunk, x, y);
-        ref var tCell = ref GetCell(ref chunk, x, y);
+        ref var tCell = ref GetTerrainCell(ref chunk, x, y);
         return wCell.Amount * VolumePerAmount + tCell.Elevation;
     }
 

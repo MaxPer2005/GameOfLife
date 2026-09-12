@@ -13,7 +13,7 @@ public static class Common
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ref TerrainCell GetCell(ref Chunk chunk, int x, int y)
+    public static ref TerrainCell GetTerrainCell(ref Chunk chunk, int x, int y)
     {
         return ref chunk.Terrain[Chunk.Width * y + x];
     }

@@ -22,10 +22,15 @@ public struct AtmosphereBuffer
     private AtmosphereCell _element0;
 }
 
-public struct Chunk
+public struct Chunk(int x, int y)
 {
-    public readonly int X;
-    public readonly int Y;
+    public readonly int X = x;
+    public readonly int Y = y;
+
+    public int Top = -1;
+    public int Bottom = -1;
+    public int Left = -1;
+    public int Right = -1;
 
     public const int Width = 64;
     public const int Area = Width * Width; 
@@ -33,13 +38,4 @@ public struct Chunk
     public TerrainBuffer Terrain;
     public WaterBuffer Water; 
     public AtmosphereBuffer Atmosphere;
-
-    public int InactiveTickAccumulator; 
-
-    public Chunk(int x, int y)
-    {
-        X = x;
-        Y = y;
-        InactiveTickAccumulator = 0;
-    }
 }
