@@ -17,9 +17,9 @@ public struct WaterBuffer
 }
 
 [InlineArray(4096)]
-public struct AtmosphereBuffer
+public struct AirBuffer
 {
-    private AtmosphereCell _element0;
+    private AirCell _element0;
 }
 
 public struct Chunk(int x, int y)
@@ -37,5 +37,5 @@ public struct Chunk(int x, int y)
     
     public TerrainBuffer Terrain;
     public WaterBuffer Water; 
-    public AtmosphereBuffer Atmosphere;
+    public AirBuffer Air;
 }

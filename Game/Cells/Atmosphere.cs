@@ -1,7 +1,7 @@
 namespace Game.Models;
 using System.Runtime.CompilerServices;
 
-public struct AtmosphereCell
+public struct AirCell
 {
     public uint Data;
     
