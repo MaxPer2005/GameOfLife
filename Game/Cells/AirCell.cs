@@ -1,25 +1,23 @@
-namespace Game.Models;
+namespace Game.Cells;
 using System.Runtime.CompilerServices;
 
-public struct WaterCell
+public struct AirCell
 {
     public uint Data;
     
-    // Сдвиги (плотная упаковка с 0 бита)
     private const int AmountShift = 0;
-    private const int LiveShift = 8;
-    private const int SalinityShift = 12;
-    private const int PurenessShift = 16;
+    private const int VelocityShift = 8;
+    private const int DirectionShift = 12;
+    private const int MoistureShift = 16;
     private const int TemperatureShift = 20;
     private const int FlagsShift = 28;
 
-    // Маски (в сумме 32 бита)
-    private const uint AmountMask = 0b1111_1111;       // 8 бит (0-255)
-    private const uint LiveMask = 0b1111;              // 4 бита (0-15)
-    private const uint SalinityMask = 0b1111;          // 4 бита (0-15)
-    private const uint PurenessMask = 0b1111;          // 4 бита (0-15)
-    private const uint TemperatureMask = 0b1111_1111;  // 8 бит (0-255)
-    private const uint FlagsMask = 0b1111;             // 4 бита (0-15)
+    private const uint AmountMask = 0b1111_1111;      
+    private const uint VelocityXMask = 0b1111;            
+    private const uint VelocityYMask = 0b1111;          
+    private const uint MoistureMask = 0b1111;     
+    private const uint TemperatureMask = 0b1111_1111;  
+    private const uint FlagsMask = 0b1111;             
     
 
     public uint Amount
@@ -31,31 +29,31 @@ public struct WaterCell
         set => Data = (Data & ~(AmountMask << AmountShift)) | ((value & AmountMask) << AmountShift);
     }
 
-    public uint Live
+    public uint VelocityX
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => (Data >> LiveShift) & LiveMask;
+        get => (Data >> VelocityShift) & VelocityXMask;
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        set => Data = (Data & ~(LiveMask << LiveShift)) | ((value & LiveMask) << LiveShift);
+        set => Data = (Data & ~(VelocityXMask << VelocityShift)) | ((value & VelocityXMask) << VelocityShift);
     }
 
-    public uint Salinity
+    public uint VelocityY
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => (Data >> SalinityShift) & SalinityMask;
+        get => (Data >> DirectionShift) & VelocityYMask;
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        set => Data = (Data & ~(SalinityMask << SalinityShift)) | ((value & SalinityMask) << SalinityShift);
+        set => Data = (Data & ~(VelocityYMask << DirectionShift)) | ((value & VelocityYMask) << DirectionShift);
     }
 
-    public uint Pureness
+    public uint Moisture
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => (Data >> PurenessShift) & PurenessMask;
+        get => (Data >> MoistureShift) & MoistureMask;
         
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        set => Data = (Data & ~(PurenessMask << PurenessShift)) | ((value & PurenessMask) << PurenessShift);
+        set => Data = (Data & ~(MoistureMask << MoistureShift)) | ((value & MoistureMask) << MoistureShift);
     }
 
     public uint Temperature

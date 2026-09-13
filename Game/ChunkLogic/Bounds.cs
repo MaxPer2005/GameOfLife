@@ -6,13 +6,9 @@ namespace Game.ChunkLogic;
 public static class Bounds
 {
 
-    // ReSharper disable once InconsistentNaming
     public static readonly (int x, int y) l   = (-1, 0);
-    // ReSharper disable once InconsistentNaming
     public static readonly (int x, int y) t    = (0, 1);
-    // ReSharper disable once InconsistentNaming
     public static readonly (int x, int y) r  = (1, 0);
-    // ReSharper disable once InconsistentNaming
     public static readonly (int x, int y) b = (0, -1);
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
