@@ -1,4 +1,4 @@
-namespace Game.Models;
+namespace Game.Cells;
 using System.Runtime.CompilerServices;
 
 public struct AirCell
@@ -8,14 +8,14 @@ public struct AirCell
     private const int AmountShift = 0;
     private const int VelocityShift = 8;
     private const int DirectionShift = 12;
-    private const int PurityShift = 16;
+    private const int MoistureShift = 16;
     private const int TemperatureShift = 20;
     private const int FlagsShift = 28;
 
     private const uint AmountMask = 0b1111_1111;      
-    private const uint VelocityMask = 0b1111;            
-    private const uint DirectionMask = 0b1111;          
-    private const uint PurityMask = 0b11;     
+    private const uint VelocityXMask = 0b1111;            
+    private const uint VelocityYMask = 0b1111;          
+    private const uint MoistureMask = 0b1111;     
     private const uint TemperatureMask = 0b1111_1111;  
     private const uint FlagsMask = 0b1111;             
     
@@ -29,31 +29,31 @@ public struct AirCell
         set => Data = (Data & ~(AmountMask << AmountShift)) | ((value & AmountMask) << AmountShift);
     }
 
-    public uint Velocity
+    public uint VelocityX
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => (Data >> VelocityShift) & VelocityMask;
+        get => (Data >> VelocityShift) & VelocityXMask;
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        set => Data = (Data & ~(VelocityMask << VelocityShift)) | ((value & VelocityMask) << VelocityShift);
+        set => Data = (Data & ~(VelocityXMask << VelocityShift)) | ((value & VelocityXMask) << VelocityShift);
     }
 
-    public uint Direction
+    public uint VelocityY
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => (Data >> DirectionShift) & DirectionMask;
+        get => (Data >> DirectionShift) & VelocityYMask;
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        set => Data = (Data & ~(DirectionMask << DirectionShift)) | ((value & DirectionMask) << DirectionShift);
+        set => Data = (Data & ~(VelocityYMask << DirectionShift)) | ((value & VelocityYMask) << DirectionShift);
     }
 
-    public uint Purity
+    public uint Moisture
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => (Data >> PurityShift) & PurityMask;
+        get => (Data >> MoistureShift) & MoistureMask;
         
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        set => Data = (Data & ~(PurityMask << PurityShift)) | ((value & PurityMask) << PurityShift);
+        set => Data = (Data & ~(MoistureMask << MoistureShift)) | ((value & MoistureMask) << MoistureShift);
     }
 
     public uint Temperature
