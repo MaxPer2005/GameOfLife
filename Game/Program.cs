@@ -1,5 +1,7 @@
 ﻿using Game.ChunkLogic;
+using Game.Game;
 
-ChunkManager chunkManager = new ChunkManager();
+GameManager gameManager = new GameManager();
 
+gameManager.Run();
 Console.WriteLine("Hello World!");

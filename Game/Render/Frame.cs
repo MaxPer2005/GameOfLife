@@ -1,5 +1,4 @@
 using Game.ChunkLogic;
-using System;
 using Game.Cells;
 using Game.Models;
 
@@ -15,14 +14,9 @@ public static class Frame
     public static WaterCell[] Water = new WaterCell[Width * Height];
     public static AirCell[] Air = new AirCell[Width * Height];
 
-    public static (byte r, byte g, byte b)[] TerrainPixels;
-    public static (byte r, byte g, byte b)[] WaterPixels;
-    public static (byte r, byte g, byte b)[] AirPixels;
-
-    public static void SpectreRender()
-    {
-        //ыыыы
-    }
+    public static (byte r, byte g, byte b)[] TerrainPixels = new (byte r, byte g, byte b)[Width * Height];
+    public static (byte r, byte g, byte b)[] WaterPixels = new (byte r, byte g, byte b)[Width * Height];
+    public static (byte r, byte g, byte b)[] AirPixels = new (byte r, byte g, byte b)[Width * Height];
     
     public static void FillFrame()
     {

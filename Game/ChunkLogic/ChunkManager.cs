@@ -4,11 +4,9 @@ using static Game.ChunkLogic.Bounds;
 
 namespace Game.ChunkLogic;
 
-using static Terrain;
-
 public class ChunkManager           // Управляет чанками
 {
-    List<Chunk> _chunks = new List<Chunk>();
+    public List<Chunk> Chunks = new List<Chunk>();
     Dictionary<long, int> _indexes = new Dictionary<long, int>();
 
     public ChunkManager()
@@ -29,12 +27,12 @@ public class ChunkManager           // Управляет чанками
     
     public ref Chunk GetChunkByIndex(int index)
     {
-        return ref CollectionsMarshal.AsSpan(_chunks)[index];
+        return ref CollectionsMarshal.AsSpan(Chunks)[index];
     }
 
     public void CreateChunk(int x, int y)
     {
-        int newChunkIndex = _chunks.Count; 
+        int newChunkIndex = Chunks.Count; 
         Chunk chunk = new Chunk(x, y);
     
         int neighborIndex; 
@@ -60,7 +58,7 @@ public class ChunkManager           // Управляет чанками
             chunk.Bottom = neighborIndex;
         }
 
-        _chunks.Add(chunk);
+        Chunks.Add(chunk);
     
         _indexes.Add(GetChunkKey(x, y), newChunkIndex);
     }

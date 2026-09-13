@@ -23,5 +23,9 @@ public static class Common
     {
         return ref chunk.Water[Chunk.Width * y + x];
     }
-    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static ref AirCell GetAirCell(ref Chunk chunk, int x, int y)
+    {
+        return ref chunk.Air[Chunk.Width * y + x];
+    }
 }
