@@ -1,5 +1,5 @@
 using System.Runtime.InteropServices;
-using Game.WorldGeneration;
+using Game.Generation; 
 using static Game.ChunkLogic.Bounds;
 
 namespace Game.ChunkLogic;
@@ -9,14 +9,18 @@ public class ChunkManager           // Управляет чанками
     public List<Chunk> Chunks = new List<Chunk>();
     Dictionary<long, int> _indexes = new Dictionary<long, int>();
 
+    private readonly ChunkGenerator _generator;
+
     public ChunkManager()
     {
-        //Чанки пока пустые, надо их процедурно заполнить
+        _generator = new ChunkGenerator(1337);
+
         CreateChunk(0, 0);
         CreateChunk(0, 1);
         CreateChunk(1, 0);
         CreateChunk(-1, 0);
         CreateChunk(0, -1);
+        CreateChunk(1, 1);
     }
     
     public bool TryGetChunkIndex(int x, int y, out int index)
@@ -34,6 +38,8 @@ public class ChunkManager           // Управляет чанками
     {
         int newChunkIndex = Chunks.Count; 
         Chunk chunk = new Chunk(x, y);
+
+        _generator.Generate(ref chunk, x, y);
     
         int neighborIndex; 
 
