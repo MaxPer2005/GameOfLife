@@ -1,5 +1,4 @@
-﻿using Game.ChunkLogic;
-using Game.Game;
+﻿using Game.Game;
 
 GameManager gameManager = new GameManager();
 

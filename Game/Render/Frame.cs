@@ -24,7 +24,7 @@ public static class Frame
         {
             TerrainPixels[i].r = (byte)Terrain[i].Temperature;
             TerrainPixels[i].g = (byte)Terrain[i].Hardness;
-            TerrainPixels[i].b = (byte)Terrain[i].Elevation;
+            TerrainPixels[i].b = (byte)(Terrain[i].Elevation * 16);
             
             // Water + air...
         }

@@ -20,6 +20,7 @@ public class ChunkManager           // Управляет чанками
         CreateChunk(1, 0);
         CreateChunk(-1, 0);
         CreateChunk(0, -1);
+        CreateChunk(1, 1);
     }
     
     public bool TryGetChunkIndex(int x, int y, out int index)
