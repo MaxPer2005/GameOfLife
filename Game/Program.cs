@@ -1,4 +1,4 @@
-﻿using Game.Game;
+﻿using Game.GameManager;
 
 GameManager gameManager = new GameManager();
 

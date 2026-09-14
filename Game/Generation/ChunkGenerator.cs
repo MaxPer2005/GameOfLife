@@ -1,5 +1,5 @@
 using Game.ChunkLogic;
-using Game.Models;
+using Game.Cells;
 using static Game.ChunkLogic.Common;
 
 namespace Game.Generation;
@@ -63,7 +63,7 @@ public class ChunkGenerator
 
         double elevNorm = (elevRaw + 1.0) / 2.0;
         elevNorm = Math.Pow(elevNorm, 1.3);
-        cell.Elevation = (uint)Math.Clamp((int)(elevNorm * 15), 0, 15);
+        cell.Elevation = (uint)Math.Clamp((int)(elevNorm * 150), 1, 255);
 
         // темпа
         double tempRaw = _temperatureNoise.FractalNoise(
@@ -140,6 +140,7 @@ public class ChunkGenerator
             wCell.Salinity = depthNorm > 0.4 ? (uint)12 : (uint)2;
             wCell.Purity = depthNorm > 0.4 ? (uint)10 : (uint)6;
             wCell.Temperature = (uint)Math.Clamp(tCell.Temperature + (depthNorm > 0.3 ? -20 : 0), 0, 255);
+            wCell.DirtyFlag = 1;
         }
         else
         {
@@ -147,6 +148,7 @@ public class ChunkGenerator
             wCell.Salinity = 0;
             wCell.Purity = 0;
             wCell.Temperature = 0;
+            wCell.DirtyFlag = 1;
         }
 
         wCell.Flags = 0;
@@ -164,5 +166,43 @@ public class ChunkGenerator
             aCell.Moisture = (uint)Math.Clamp(180 + wCell.Amount / 4, 0, 255);
         else if (tCell.Moisture > 10)
             aCell.Moisture = (uint)Math.Clamp(40 + tCell.Moisture * 2, 0, 255);
+    }
+    
+    public void GenerateFlatWithWater(ref Chunk chunk, int worldX, int worldY)
+    {
+        for (int y = 0; y < Chunk.Width; y++)
+        {
+            for (int x = 0; x < Chunk.Width; x++)
+            {
+                ref var tCell = ref GetTerrainCell(ref chunk, x, y);
+                tCell.Elevation = 0;   
+                tCell.Hardness = 0;  
+                tCell.Temperature = 0; 
+                tCell.Moisture = 0;
+                tCell.Flags = 0;
+
+                ref var wCell = ref GetWaterCell(ref chunk, x, y);
+                wCell.Amount = 0;
+                wCell.Salinity = 0;
+                wCell.Purity = 0;
+                wCell.Temperature = 0;
+                wCell.Flags = 0;
+                wCell.DirtyFlag = 1;
+
+                ref var aCell = ref chunk.Air[GetIndex(x, y)];
+                aCell.Temperature = 128;
+                aCell.Moisture = 0;
+
+                if (worldX == 0 && worldY == 0)
+                {
+                    int center = Chunk.Width / 2;
+                
+                    if (Math.Abs(x - center) <= 15 && Math.Abs(y - center) <= 15)
+                    {
+                        wCell.Amount = 255; 
+                    }
+                }
+            }
+        }
     }
 }

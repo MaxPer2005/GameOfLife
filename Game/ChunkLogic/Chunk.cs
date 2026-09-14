@@ -1,6 +1,5 @@
 using System.Runtime.CompilerServices;
 using Game.Cells;
-using Game.Models;
 
 namespace Game.ChunkLogic;
 
@@ -33,7 +32,9 @@ public struct Chunk(int x, int y)
     public int Right = -1;
 
     public const int Width = 64;
-    public const int Area = Width * Width; 
+    public const int Area = Width * Width;
+
+    public bool WaterIsDirty = true;
     
     public TerrainBuffer Terrain;
     public WaterBuffer Water; 
