@@ -2,7 +2,7 @@ using Game.ChunkLogic;
 using Game.Physics;
 using Game.Render;
 
-namespace Game.Game;
+namespace Game.GameManager;
 
 public class GameManager
 {
@@ -28,10 +28,10 @@ public class GameManager
         while (Console.KeyAvailable)
         {
             var key = Console.ReadKey(intercept: true).Key;
-            if (key == ConsoleKey.W || key == ConsoleKey.UpArrow) _cameraY--;
-            if (key == ConsoleKey.S || key == ConsoleKey.DownArrow) _cameraY++;
-            if (key == ConsoleKey.A || key == ConsoleKey.LeftArrow) _cameraX--;
-            if (key == ConsoleKey.D || key == ConsoleKey.RightArrow) _cameraX++;
+            if (key == ConsoleKey.W || key == ConsoleKey.UpArrow) _cameraY-=5;
+            if (key == ConsoleKey.S || key == ConsoleKey.DownArrow) _cameraY+=5;
+            if (key == ConsoleKey.A || key == ConsoleKey.LeftArrow) _cameraX-=5;
+            if (key == ConsoleKey.D || key == ConsoleKey.RightArrow) _cameraX+=5;
         }
     }
     
@@ -41,6 +41,5 @@ public class GameManager
         
         _engine.PhysicsTick();
         Frame.CollectCells(ref _chunkManager, _cameraX, _cameraY);
-        Frame.FillFrame();
     }
 }

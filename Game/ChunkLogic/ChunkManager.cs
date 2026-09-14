@@ -15,12 +15,13 @@ public class ChunkManager           // Управляет чанками
     {
         _generator = new ChunkGenerator(1337);
 
-        CreateChunk(0, 0);
-        CreateChunk(0, 1);
-        CreateChunk(1, 0);
-        CreateChunk(-1, 0);
-        CreateChunk(0, -1);
-        CreateChunk(1, 1);
+        for (int i = -10; i < 10; i++)
+        {
+            for (int j = -5; j < 5; j++)
+            {
+                CreateChunk(i, j);
+            }
+        }
     }
     
     public bool TryGetChunkIndex(int x, int y, out int index)
@@ -39,7 +40,8 @@ public class ChunkManager           // Управляет чанками
         int newChunkIndex = Chunks.Count; 
         Chunk chunk = new Chunk(x, y);
 
-        _generator.Generate(ref chunk, x, y);
+        //_generator.Generate(ref chunk, x, y);           //Генерация
+        _generator.GenerateFlatWithWater(ref chunk, x, y);
     
         int neighborIndex; 
 
