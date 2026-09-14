@@ -1,3 +1,4 @@
+using System;
 using System.Runtime.InteropServices;
 using Game.ChunkLogic;
 
@@ -14,21 +15,31 @@ public class Engine(ChunkManager chunkManager)
     {
         var span = CollectionsMarshal.AsSpan(chunkManager.Chunks);
 
+        // 1. Фиксируем состояние бодрствования до начала расчетов.
+        // stackalloc выделяет память прямо в стеке процессора за 0 миллисекунд без Garbage Collector.
+        Span<bool> isAwake = stackalloc bool[span.Length];
         for (int i = 0; i < span.Length; i++)
         {
-            ref Chunk chunk = ref span[i]; 
-            if (((chunk.X + chunk.Y) & 1) == 0)
+            isAwake[i] = span[i].WaterIsDirty;
+            span[i].WaterIsDirty = false; // Гасим чанки централизованно
+        }
+
+        // 2. Глобальный проход (Pass 0): только черные клетки по всему миру
+        for (int i = 0; i < span.Length; i++)
+        {
+            if (isAwake[i])
             {
-                WaterPhysics.TickWaterInChunk(ref chunk);
+                WaterPhysics.TickWaterInChunk(chunkManager, ref span[i], 0);
             }
         }
     
+        // 3. Глобальный проход (Pass 1): только белые клетки по всему миру
         for (int i = 0; i < span.Length; i++)
         {
-            ref Chunk chunk = ref span[i];
-            if (((chunk.X + chunk.Y) & 1) != 0)
+            // Чанк мог спать, но "черный" проход соседа мог перелить в него воду и разбудить
+            if (isAwake[i] || span[i].WaterIsDirty)
             {
-                WaterPhysics.TickWaterInChunk(ref chunk);
+                WaterPhysics.TickWaterInChunk(chunkManager, ref span[i], 1);
             }
         }
     }

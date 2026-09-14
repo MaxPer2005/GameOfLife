@@ -1,7 +1,6 @@
 using System;
 using Game.ChunkLogic;
 using Game.Cells;
-using Game.Models;
 
 namespace Game.Render;
 

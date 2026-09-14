@@ -1,5 +1,5 @@
 using Game.ChunkLogic;
-using Game.Models;
+using Game.Cells;
 using static Game.ChunkLogic.Common;
 
 namespace Game.Generation;

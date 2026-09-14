@@ -1,4 +1,4 @@
-namespace Game.Models;
+namespace Game.Cells;
 using System.Runtime.CompilerServices;
 
 public struct TerrainCell
